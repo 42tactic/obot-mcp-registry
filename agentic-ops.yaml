@@ -1,0 +1,55 @@
+name: Agentic Operations
+shortDescription: Operations Control Plane with policy enforcement and 16 secure tools
+description: |
+  A Model Context Protocol (MCP) server for secure system operations with built-in policy enforcement.
+  
+  ## Features
+  - **Policy Enforcement**: All tools validate inputs and enforce security policies
+  - **Risk Scoring**: 0-10 risk scale for all operations
+  - **Dry-Run Mode**: Default dry-run for dangerous operations
+  - **Audit Logging**: Immutable audit trail for all actions
+  - **Path Allowlists**: Restricted file system access
+  - **Shell Operator Blocking**: Prevents injection attacks
+  
+  ## Tools
+  - `read_logs` - Read system logs with filtering
+  - `file_write` - Write files with path validation
+  - `docker_deploy` - Deploy containers safely
+  - `database_query` - Query databases
+  - `system_status` - Check system health
+  - `restart_service` - Restart services
+  - `check_security` - Security scans
+  - `user_management` - Manage users
+  - `api_key_management` - Manage API keys
+  - `audit_logs` - View audit logs
+  - And 6 more...
+  
+  ## Security Features
+  - Zero generative logic in MCP filter
+  - Structured JSON schema for all tools
+  - Path allowlist enforcement
+  - Command dry-run by default
+  - Immutable audit logs
+  - Secrets never exposed to LLM context
+
+metadata:
+  categories: System Administration, Security, DevOps
+icon: https://avatars.githubusercontent.com/u/0?v=4
+repoURL: https://github.com/42tactic/agentic-ops
+
+runtime: command
+commandConfig:
+  command: python3
+  args:
+    - /home/user/agentic-ops/mcp_server.py
+  env:
+    - key: AGENTIC_OPS_PATH
+      name: Agentic Ops Path
+      description: Path to Agentic Ops installation
+      required: true
+      default: /home/user/agentic-ops
+    - key: PATH
+      name: PATH
+      description: System PATH
+      required: true
+      default: /usr/bin:/bin

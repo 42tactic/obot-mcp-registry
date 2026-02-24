@@ -1,0 +1,58 @@
+name: Agent Zero
+shortDescription: Autonomous AI agent with Lucy execution, Kimi CLI, and full system access
+description: |
+  A Model Context Protocol (MCP) server providing access to Agent Zero's capabilities.
+  
+  ## Features
+  - **Lucy Autonomous Execution**: 5-phase execution framework (ANALYZE → PLAN → EXECUTE → VALIDATE → REPORT)
+  - **Kimi CLI Integration**: Access Kimi Code CLI for advanced coding tasks
+  - **Full System Access**: Read/write files, execute commands, browser automation
+  - **Memory Management**: FAISS-based vector memory storage and retrieval
+  - **ClickHouse Queries**: Direct database access for analytics
+  - **Obsidian Integration**: Read and write Obsidian notes
+  
+  ## Tools
+  - `zero_lucy_execute` - Autonomous task execution
+  - `zero_system_execute` - Execute system commands
+  - `zero_file_read` - Read any file
+  - `zero_file_write` - Write files with validation
+  - `zero_use_kimi` - Delegate to Kimi CLI
+  - `zero_browser_control` - Browser automation
+  - `zero_memory_search` - Search memory
+  - `zero_memory_store` - Store in memory
+  - `zero_clickhouse_query` - Query ClickHouse
+  - `zero_obsidian_note` - Manage Obsidian notes
+  
+  ## Requirements
+  - Agent Zero installed at /home/user/agent-zero
+  - Python 3.10+
+  - OpenAI API key (for some operations)
+
+metadata:
+  categories: AI Agents, System Administration, Development Tools
+icon: https://avatars.githubusercontent.com/u/0?v=4
+repoURL: https://github.com/42tactic/agent-zero
+
+runtime: command
+commandConfig:
+  command: python3
+  args:
+    - /home/user/agent-zero/mcp_server.py
+    - --agent-zero-path
+    - /home/user/agent-zero
+  env:
+    - key: AGENT_ZERO_PATH
+      name: Agent Zero Path
+      description: Path to Agent Zero installation
+      required: true
+      default: /home/user/agent-zero
+    - key: OPENAI_API_KEY
+      name: OpenAI API Key
+      description: OpenAI API key for LLM operations
+      required: false
+      sensitive: true
+    - key: PATH
+      name: PATH
+      description: System PATH
+      required: true
+      default: /home/user/.local/bin:/usr/bin:/bin
