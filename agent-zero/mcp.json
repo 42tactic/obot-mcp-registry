@@ -1,0 +1,14 @@
+{
+  "name": "agent-zero",
+  "description": "Agent Zero MCP Server with Lucy execution, Kimi CLI, and full system access",
+  "command": "python3",
+  "args": [
+    "/home/user/agent-zero/mcp_server.py",
+    "--agent-zero-path",
+    "/home/user/agent-zero"
+  ],
+  "env": {
+    "AGENT_ZERO_PATH": "/home/user/agent-zero",
+    "PATH": "/home/user/.local/bin:/usr/bin:/bin"
+  }
+}

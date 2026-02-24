@@ -1,0 +1,12 @@
+{
+  "name": "agentic-ops",
+  "description": "Agentic Operations Control Plane with policy enforcement and 16 tools",
+  "command": "python3",
+  "args": [
+    "/home/user/agentic-ops/mcp_server.py"
+  ],
+  "env": {
+    "AGENTIC_OPS_PATH": "/home/user/agentic-ops",
+    "PATH": "/usr/bin:/bin"
+  }
+}
